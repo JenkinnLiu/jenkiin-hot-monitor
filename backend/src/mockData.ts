@@ -1,0 +1,115 @@
+import type { AlertItem, DashboardMetric, Hotspot, SourceShare } from './types.js'
+
+const now = new Date()
+
+export const mockHotspots: Hotspot[] = [
+  {
+    id: 'hs-1',
+    title: 'AI Agent 自动化框架讨论量快速抬升',
+    summary: '多个开发社区集中讨论 Agent 工作流、评测框架和生产落地，讨论量在近 2 小时持续上升。',
+    category: 'AI',
+    tags: ['Agent', 'Automation', 'OpenRouter'],
+    sourceType: 'web',
+    sourceName: '开发社区聚合',
+    sourceUrl: 'https://example.com/agent-trend',
+    query: 'AI Agent',
+    heatScore: 92,
+    velocity: 18,
+    mentions: 482,
+    sentiment: 'positive',
+    trend: 'up',
+    riskLevel: 'medium',
+    updatedAt: new Date(now.getTime() - 6 * 60 * 1000).toISOString(),
+  },
+  {
+    id: 'hs-2',
+    title: 'X 平台上关于 OpenRouter 成本优化的帖子开始扩散',
+    summary: '围绕模型路由、性价比和响应稳定性的讨论增多，适合跟进技术品牌内容。',
+    category: 'Infra',
+    tags: ['X', 'Cost', 'LLM'],
+    sourceType: 'twitter',
+    sourceName: 'twitterapi.io',
+    sourceUrl: 'https://twitterapi.io/',
+    query: 'OpenRouter',
+    heatScore: 87,
+    velocity: 11,
+    mentions: 351,
+    sentiment: 'neutral',
+    trend: 'up',
+    riskLevel: 'low',
+    updatedAt: new Date(now.getTime() - 11 * 60 * 1000).toISOString(),
+  },
+  {
+    id: 'hs-3',
+    title: '浏览器通知隐私策略变更引发产品团队关注',
+    summary: '多个产品博客和论坛在讨论浏览器通知权限收紧后的用户触达策略，相关方案分歧较大。',
+    category: 'Product',
+    tags: ['Notification', 'Privacy', 'Browser'],
+    sourceType: 'web',
+    sourceName: '产品社区',
+    sourceUrl: 'https://example.com/browser-policy',
+    query: 'Browser Notification',
+    heatScore: 76,
+    velocity: 6,
+    mentions: 229,
+    sentiment: 'negative',
+    trend: 'steady',
+    riskLevel: 'high',
+    updatedAt: new Date(now.getTime() - 19 * 60 * 1000).toISOString(),
+  },
+  {
+    id: 'hs-4',
+    title: '多源热点聚合工具成为新一轮独立开发话题',
+    summary: '海外独立开发者开始讨论如何结合爬虫、X API 和 AI 做行业雷达产品，产品化信号明显。',
+    category: 'Startup',
+    tags: ['IndieHackers', 'Trend Radar', 'Monitor'],
+    sourceType: 'twitter',
+    sourceName: 'twitterapi.io',
+    sourceUrl: 'https://twitterapi.io/',
+    query: 'Indie Hacker',
+    heatScore: 81,
+    velocity: 9,
+    mentions: 294,
+    sentiment: 'positive',
+    trend: 'up',
+    riskLevel: 'medium',
+    updatedAt: new Date(now.getTime() - 27 * 60 * 1000).toISOString(),
+  },
+]
+
+export const mockMetrics: DashboardMetric[] = [
+  { label: '监控词条', value: '24', delta: '+5 今日新增' },
+  { label: '候选热点', value: '147', delta: '+18% 近 6 小时' },
+  { label: '高优先级告警', value: '3', delta: '2 条待处理' },
+  { label: 'AI 识别成功率', value: '98.2%', delta: '近 24 小时' },
+]
+
+export const mockSourceShares: SourceShare[] = [
+  { label: '网页搜索/抓取', value: 47 },
+  { label: 'Twitter/X', value: 38 },
+  { label: '预留来源', value: 15 },
+]
+
+export const mockAlerts: AlertItem[] = [
+  {
+    id: 'alert-1',
+    title: '通知策略命中：AI Agent',
+    rule: '热度 > 90 且趋势上升',
+    level: 'high',
+    triggeredAt: new Date(now.getTime() - 4 * 60 * 1000).toISOString(),
+  },
+  {
+    id: 'alert-2',
+    title: '风险词命中：浏览器通知',
+    rule: '风险等级 >= high',
+    level: 'high',
+    triggeredAt: new Date(now.getTime() - 13 * 60 * 1000).toISOString(),
+  },
+  {
+    id: 'alert-3',
+    title: '传播速度异常：OpenRouter',
+    rule: '速度 > 10 且提及数 > 300',
+    level: 'medium',
+    triggeredAt: new Date(now.getTime() - 22 * 60 * 1000).toISOString(),
+  },
+]
